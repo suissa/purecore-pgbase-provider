@@ -273,6 +273,8 @@
   },
   "devDependencies": {
     "@types/jest": "^30.0.0",
-    "bun-types": "^1.3.6"
+    "bun-types": "^1.3.6",
+    "ts-jest": "^29.4.6",
+    "typescript": "^5.9.3"
   }
 }
