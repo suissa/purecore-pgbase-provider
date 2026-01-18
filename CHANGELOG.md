@@ -1,5 +1,30 @@
 # Changelog
 
+[Release] v1.0.4
+
+### What's Changed
+
+- ✨ **feat**: Criado sistema de migrations SQL em [`migrations/001_create_usuarios.sql`](./migrations/001_create_usuarios.sql)
+- ✨ **feat**: Criado script de seed TypeScript em [`seed.ts`](./seed.ts) para popular tabela usuarios
+- ✨ **feat**: Criado script de migration TypeScript em [`migrate.ts`](./migrate.ts) para executar migrations
+- 📦 **scripts**: Adicionados comandos `migrate`, `seed` e `db:setup` no package.json
+- 📝 **docs**: Documentada seção de Database Setup no README
+
+### Migration Details
+
+A migration `001_create_usuarios.sql` cria:
+
+- Tabela `usuarios` com campos: id, name, email, active, created_at, updated_at
+- Índices em email e active para performance
+- Trigger para atualizar automaticamente o campo updated_at
+- Comentários de documentação em colunas
+
+### Seed Data
+
+O script de seed popula a tabela com 10 usuários de exemplo, incluindo dados de nome, email e status.
+
+---
+
 [Release] v1.0.3
 
 ### What's Changed

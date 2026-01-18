@@ -108,6 +108,40 @@ db.cdc.on("change:users", (event) => {
 
 Veja [`example.ts`](./example.ts) para exemplos completos de uso.
 
+## 🗄️ Database Setup
+
+### Executar Migrations
+
+Cria a estrutura do banco de dados (tabelas, índices, triggers):
+
+```bash
+bun run migrate
+# ou
+npm run migrate
+```
+
+As migrations SQL estão em [`migrations/`](./migrations/). Atualmente inclui:
+
+- `001_create_usuarios.sql` - Cria tabela usuarios com campos id, name, email, active, timestamps
+
+### Popular com Dados (Seed)
+
+Insere dados de exemplo na tabela usuarios:
+
+```bash
+bun run seed
+# ou
+npm run seed
+```
+
+### Setup Completo (Migrate + Seed)
+
+```bash
+bun run db:setup
+# ou
+npm run db:setup
+```
+
 ## 🧪 Testes
 
 ```bash
