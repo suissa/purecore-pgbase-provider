@@ -1,5 +1,15 @@
 # Changelog
 
+[Release] v1.0.2
+
+### What's Changed
+
+- 🐛 **fix**: Instalado `ts-jest` e `typescript` como devDependencies para resolver erro "Preset ts-jest not found".
+- ✅ **test**: Jest agora inicializa corretamente com suporte ao preset ts-jest.
+- 🔧 **chore**: Configuração do Jest mantida com `preset: 'ts-jest'` e `testEnvironment: 'node'`.
+
+---
+
 [Release] v1.0.1
 
 ### What's Changed
