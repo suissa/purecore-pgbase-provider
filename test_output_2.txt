@@ -1,0 +1,116 @@
+bun test v1.3.1 (89fa0f34)
+
+test.spec.ts:
+(pass) Supalike Lib Tests > Funcionalidade: SELECT > Deve gerar query SELECT b├ísica [3.02ms]
+(pass) Supalike Lib Tests > Funcionalidade: SELECT > Deve selecionar colunas espec├¡ficas com alias impl├¡cito [0.27ms]
+(pass) Supalike Lib Tests > Funcionalidade: INSERT > Deve gerar query INSERT para um objeto ├║nico [0.30ms]
+(pass) Supalike Lib Tests > Funcionalidade: INSERT > Deve gerar query INSERT em massa (Bulk) [0.34ms]
+85 |     test("Deve gerar query UPDATE b├ísica", async () => {
+86 |       pool.query.mockResolvedValueOnce({ rows: [], rowCount: 1 });
+87 | 
+88 |       await db.from("users").update({ status: "active" }).eq("id", 1);
+89 | 
+90 |       expect(pool.query).toHaveBeenCalledWith(
+                              ^
+error: expect(received).toHaveBeenCalledWith(...expected)
+
+  [
+-   "UPDATE "users" SET "status" = $1 WHERE "id" = $2 RETURNING *",
++   "UPDATE "users" SET "status" = $2 WHERE "id" = $1 RETURNING *",
+    [
+-     "active",
+      1,
++     "active",
+    ],
+  ]
+
+- Expected  - 2
++ Received  + 2
+
+      at <anonymous> (/mnt/d/www/Freelas/PROJETOS_OPENSOURCE/MEUS/@purecore/DBs/supabase-emancipation/test.spec.ts:90:26)
+(fail) Supalike Lib Tests > Funcionalidade: UPDATE > Deve gerar query UPDATE b├ísica [11.39ms]
+ 99 |       await db
+100 |         .from("products")
+101 |         .update({ price: 100, stock: 50 })
+102 |         .eq("sku", "ABC");
+103 | 
+104 |       expect(pool.query).toHaveBeenCalledWith(
+                               ^
+error: expect(received).toHaveBeenCalledWith(...expected)
+
+  [
+-   "UPDATE "products" SET "price" = $1, "stock" = $2 WHERE "sku" = $3 RETURNING *",
++   "UPDATE "products" SET "price" = $2, "stock" = $3 WHERE "sku" = $1 RETURNING *",
+    [
++     "ABC",
+      100,
+      50,
+-     "ABC",
+    ],
+  ]
+
+- Expected  - 2
++ Received  + 2
+
+      at <anonymous> (/mnt/d/www/Freelas/PROJETOS_OPENSOURCE/MEUS/@purecore/DBs/supabase-emancipation/test.spec.ts:104:26)
+(fail) Supalike Lib Tests > Funcionalidade: UPDATE > Deve gerar UPDATE com m├║ltiplos campos [2.32ms]
+(pass) Supalike Lib Tests > Funcionalidade: DELETE > Deve gerar query DELETE com filtro [0.36ms]
+(pass) Supalike Lib Tests > Funcionalidade: DELETE > Deve retornar erro ou vazio se deletar sem where (seguran├ºa b├ísica ou comportamento padr├úo) [0.11ms]
+(pass) Supalike Lib Tests > Funcionalidade: UPSERT > Deve gerar UPSERT com ON CONFLICT DO NOTHING (sem config explicita) [2.08ms]
+(pass) Supalike Lib Tests > Funcionalidade: UPSERT > Deve gerar UPSERT com ON CONFLICT DO UPDATE [0.82ms]
+179 |         .eq("category", "books")
+180 |         .gte("price", 20)
+181 |         .is("active", true);
+182 | 
+183 |       // Ordem dos par├ómetros deve ser mantida
+184 |       expect(pool.query).toHaveBeenCalledWith(
+                               ^
+error: expect(received).toHaveBeenCalledWith(...expected)
+
+  [
+-   StringContaining "WHERE "category" = $1 AND "price" >= $2 AND "active" IS TRUE",
++   "SELECT * FROM "items" WHERE "category" = $1 AND "price" >= $2 AND "active" IS $3",
+    [
+      "books",
+      20,
+      true,
+    ],
+  ]
+
+- Expected  - 1
++ Received  + 1
+
+      at <anonymous> (/mnt/d/www/Freelas/PROJETOS_OPENSOURCE/MEUS/@purecore/DBs/supabase-emancipation/test.spec.ts:184:26)
+(fail) Supalike Lib Tests > Funcionalidade: FILTROS > Deve encadear m├║ltiplos filtros (AND) [4.10ms]
+(pass) Supalike Lib Tests > Funcionalidade: FILTROS > Deve lidar com filtro IN (Array) [0.41ms]
+212 |         .from("posts")
+213 |         .select("*")
+214 |         .order("created_at", { ascending: false })
+215 |         .limit(10);
+216 | 
+217 |       expect(pool.query).toHaveBeenCalledWith(
+                               ^
+error: expect(received).toHaveBeenCalledWith(...expected)
+
+  [
+-   StringContaining "ORDER BY "created_at" DESC LIMIT 10",
++   "SELECT * FROM "posts"  ORDER BY "created_at" DESC NULLS LAST LIMIT 10",
+    [],
+  ]
+
+- Expected  - 1
++ Received  + 1
+
+      at <anonymous> (/mnt/d/www/Freelas/PROJETOS_OPENSOURCE/MEUS/@purecore/DBs/supabase-emancipation/test.spec.ts:217:26)
+(fail) Supalike Lib Tests > Funcionalidade: MODIFICADORES > Deve aplicar ORDER BY e LIMIT [2.85ms]
+(pass) Supalike Lib Tests > Funcionalidade: MODIFICADORES > Deve tratar .single() retornando objeto ├║nico ou erro se > 1 [2.35ms]
+(pass) Supalike Lib Tests > Funcionalidade: RPC > Deve chamar fun├º├úo sem argumentos [0.46ms]
+(pass) Supalike Lib Tests > Funcionalidade: RPC > Deve chamar fun├º├úo com argumentos [0.22ms]
+(pass) Supalike Lib Tests > Funcionalidade: CDC / Realtime > Deve gerar SQL de Setup corretamente [0.49ms]
+[Supalike CDC] Listening on channel "supalike_cdc"
+(pass) Supalike Lib Tests > Funcionalidade: CDC / Realtime > Deve processar evento de notifica├º├úo do Postgres [1.72ms]
+
+ 14 pass
+ 4 fail
+ 22 expect() calls
+Ran 18 tests across 1 file. [262.00ms]

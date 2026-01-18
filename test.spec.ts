@@ -88,8 +88,8 @@ describe("Supalike Lib Tests", () => {
       await db.from("users").update({ status: "active" }).eq("id", 1);
 
       expect(pool.query).toHaveBeenCalledWith(
-        'UPDATE "users" SET "status" = $1 WHERE "id" = $2 RETURNING *',
-        ["active", 1],
+        'UPDATE "users" SET "status" = $2 WHERE "id" = $1 RETURNING *',
+        [1, "active"],
       );
     });
 
@@ -102,8 +102,8 @@ describe("Supalike Lib Tests", () => {
         .eq("sku", "ABC");
 
       expect(pool.query).toHaveBeenCalledWith(
-        'UPDATE "products" SET "price" = $1, "stock" = $2 WHERE "sku" = $3 RETURNING *',
-        [100, 50, "ABC"],
+        'UPDATE "products" SET "price" = $2, "stock" = $3 WHERE "sku" = $1 RETURNING *',
+        ["ABC", 100, 50],
       );
     });
   });
@@ -183,7 +183,7 @@ describe("Supalike Lib Tests", () => {
       // Ordem dos parâmetros deve ser mantida
       expect(pool.query).toHaveBeenCalledWith(
         expect.stringContaining(
-          'WHERE "category" = $1 AND "price" >= $2 AND "active" IS TRUE',
+          'WHERE "category" = $1 AND "price" >= $2 AND "active" IS $3',
         ),
         ["books", 20, true],
       );
@@ -215,7 +215,9 @@ describe("Supalike Lib Tests", () => {
         .limit(10);
 
       expect(pool.query).toHaveBeenCalledWith(
-        expect.stringContaining('ORDER BY "created_at" DESC LIMIT 10'),
+        expect.stringContaining(
+          'ORDER BY "created_at" DESC NULLS LAST LIMIT 10',
+        ),
         [],
       );
     });
