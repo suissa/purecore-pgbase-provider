@@ -1,5 +1,16 @@
 # Changelog
 
+[Release] v1.0.3
+
+### What's Changed
+
+- ✨ **feat**: Criado arquivo [`example.ts`](./example.ts) com exemplos completos de uso do client
+- 📝 **docs**: Atualizado [`README.md`](./README.md) com instruções de configuração usando `.env`
+- 🔧 **chore**: Adicionada variável `DATABASE_URL` no `.env` para conexão direta com Postgres
+- 📦 **deps**: Instalada dependência `dotenv` para carregar variáveis de ambiente
+
+---
+
 [Release] v1.0.2
 
 ### What's Changed
