@@ -116,6 +116,7 @@
         "dedent": "^1.6.0",
         "deepmerge": "^4.3.1",
         "detect-newline": "^3.1.0",
+        "dotenv": "^17.2.3",
         "eastasianwidth": "^0.2.0",
         "electron-to-chromium": "^1.5.263",
         "emittery": "^0.13.1",
@@ -214,7 +215,7 @@
         "path-is-absolute": "^1.0.0",
         "path-key": "^3.1.0",
         "path-scurry": "^1.11.1",
-        "pg": "latest",
+        "pg": "^8.17.1",
         "pg-connection-string": "^2.10.0",
         "pg-int8": "1.0.1",
         "pg-pool": "^3.11.0",
@@ -563,6 +564,8 @@
     "deepmerge": ["deepmerge@4.3.1", "", {}, "sha512-3sUqbMEc77XqpdNO7FRyRog+eW3ph+GYCbj+rK+uYyRMuwsVy0rMiVtPn+QJlKFvWP/1PYpapqYn0Me2knFn+A=="],
 
     "detect-newline": ["detect-newline@3.1.0", "", {}, "sha512-TLz+x/vEXm/Y7P7wn1EJFNLxYpUD4TgMosxY6fAVJUnJMbupHBOncxyWUG9OpTaH9EBD7uFI5LfEgmMOc54DsA=="],
+
+    "dotenv": ["dotenv@17.2.3", "", {}, "sha512-JVUnt+DUIzu87TABbhPmNfVdBDt18BLOWjMUFJMSi/Qqg7NTYtabbvSNJGOJ7afbRuv9D/lngizHtP7QyLQ+9w=="],
 
     "eastasianwidth": ["eastasianwidth@0.2.0", "", {}, "sha512-I88TYZWc9XiYHRQ4/3c5rjjfgkjhLyW2luGIheGERbNQ6OY7yTybanSpDXZa8y7VUP9YmDcYa+eyq4ca7iLqWA=="],
 
