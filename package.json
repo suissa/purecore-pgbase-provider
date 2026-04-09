@@ -199,7 +199,7 @@
     "merge-stream": "^2.0.0",
     "micromatch": "^4.0.8",
     "mimic-fn": "^2.1.0",
-    "minimatch": "^3.0.4",
+    "minimatch": "^10.2.1",
     "minipass": "^5.0.0 || ^6.0.2 || ^7.0.0",
     "ms": "^2.1.3",
     "napi-postinstall": "^0.3.0",
